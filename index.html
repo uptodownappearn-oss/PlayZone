@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PLAYZONE — Your World of Free Online Games</title>
+    <meta
+      name="description"
+      content="Explore exciting online games on PLAYZONE. Browse categories, save favorites, track recently played titles, and play HTML5 and embeddable browser games for free."
+    />
+    <meta property="og:title" content="PLAYZONE — Your World of Free Online Games" />
+    <meta
+      property="og:description"
+      content="Your World of Free Online Games — A modern browser gaming platform powered by HTML5, CSS3, Vanilla JavaScript, and Cloud Firestore."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#0C1020" />
+
+    <!-- Fonts: Outfit (display), Plus Jakarta Sans (body), JetBrains Mono (schema/tabular) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Modular Stylesheets -->
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/game.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <!-- Sticky Header -->
+    <header class="site-header" role="banner">
+      <div class="container header-inner">
+        <!-- Zone 1: Brand -->
+        <a href="#/home" class="brand-link" data-nav="home" aria-label="PLAYZONE Home">
+          <svg class="brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="pz-logo-grad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#7657FF" />
+                <stop offset="100%" stop-color="#3985FF" />
+              </linearGradient>
+            </defs>
+            <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#pz-logo-grad)" />
+            <path d="M12.5 16.5H27.5C29.7 16.5 31.4 18.2 31.4 20.4C31.4 21.8 30.8 23.6 29.9 25.1C29.1 26.3 27.6 26.8 26.4 26.1L23.8 24.4C23.3 24.1 22.8 23.9 22.2 23.9H17.8C17.2 23.9 16.7 24.1 16.2 24.4L13.6 26.1C12.4 26.8 10.9 26.3 10.1 25.1C9.2 23.6 8.6 21.8 8.6 20.4C8.6 18.2 10.3 16.5 12.5 16.5Z" fill="#0C1020" fill-opacity="0.24" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+            <path d="M14 19.2V22.4M12.4 20.8H15.6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+            <circle cx="24.5" cy="19.6" r="1.15" fill="#00D4FF" />
+            <circle cx="27.2" cy="21.9" r="1.15" fill="#FFFFFF" />
+          </svg>
+          <span class="brand-name">PLAYZONE</span>
+        </a>
+
+        <!-- Zone 2: Primary Navigation -->
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#/home" class="nav-link" data-nav="home">Home</a>
+          <a href="#/games" class="nav-link" data-nav="games">All Games</a>
+          <a href="#/categories" class="nav-link" data-nav="categories">Categories</a>
+          <a href="#/popular" class="nav-link" data-nav="popular">Popular</a>
+          <a href="#/new" class="nav-link" data-nav="new">New Games</a>
+        </nav>
+
+        <!-- Zone 3: Search, Favorites, Mobile Toggle -->
+        <div class="header-actions">
+          <button
+            type="button"
+            class="icon-btn"
+            id="search-open-btn"
+            aria-label="Search games"
+            title="Search games (Ctrl+K)"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+          </button>
+
+          <a
+            href="#/favorites"
+            class="icon-btn"
+            id="favorites-open-btn"
+            aria-label="Favorite games"
+            title="Favorites"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            <span class="fav-count-num" id="fav-count-badge" data-count="0"></span>
+          </a>
+
+          <button
+            type="button"
+            class="icon-btn menu-toggle"
+            id="menu-toggle-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-drawer"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="mobile-drawer" id="mobile-drawer" aria-label="Mobile navigation" aria-hidden="true">
+      <a href="#/home" class="mobile-nav-link" data-nav="home">Home</a>
+      <a href="#/games" class="mobile-nav-link" data-nav="games">All Games</a>
+      <a href="#/categories" class="mobile-nav-link" data-nav="categories">Categories</a>
+      <a href="#/popular" class="mobile-nav-link" data-nav="popular">Popular Games</a>
+      <a href="#/new" class="mobile-nav-link" data-nav="new">New Games</a>
+      <a href="#/favorites" class="mobile-nav-link" data-nav="favorites">Favorites</a>
+      <a href="#/recent" class="mobile-nav-link" data-nav="recent">Recently Played</a>
+      <a href="#/about" class="mobile-nav-link" data-nav="about">About Us</a>
+      <a href="#/contact" class="mobile-nav-link" data-nav="contact">Contact Us</a>
+    </nav>
+
+    <!-- Instant Search Overlay -->
+    <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-labelledby="search-input" aria-hidden="true">
+      <div class="search-dialog">
+        <div class="search-input-row">
+          <svg class="search-input-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="search-input"
+            class="search-input"
+            placeholder="Search games by title or category..."
+            autocomplete="off"
+          />
+          <button type="button" class="search-clear-btn" id="search-clear-btn" hidden>Clear</button>
+          <button type="button" class="search-clear-btn" id="search-close-btn">Close</button>
+        </div>
+        <div class="search-results" id="search-results" aria-live="polite"></div>
+        <div class="search-footer">
+          <span>Use arrow keys to navigate and Enter to open</span>
+          <span>Esc to close</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Application Views -->
+    <main id="main-content" class="site-main">
+      <!-- 1. Home View -->
+      <section class="page-view" id="view-home" data-page="home" style="padding-top: 0;">
+        <div class="container">
+          <!-- Hero -->
+          <div class="hero">
+            <div class="hero-shell">
+              <img
+                class="hero-bg-image"
+                src="/src/assets/images/hero_gaming_portal_1797924659721.jpg"
+                alt=""
+                aria-hidden="true"
+                loading="eager"
+                referrerpolicy="no-referrer"
+              />
+              <div class="hero-scrim" aria-hidden="true"></div>
+
+              <div class="hero-copy">
+                <p class="hero-kicker">Your World of Free Online Games</p>
+                <h1 class="hero-title">Discover Your Next Favorite Game</h1>
+                <p class="hero-desc">
+                  Explore thousands of exciting online games. Race, compete, solve puzzles, and experience endless entertainment — all for free.
+                </p>
+                <div class="hero-actions">
+                  <a href="#/games" class="btn btn-primary">Explore Games</a>
+                  <a href="#/categories" class="btn btn-secondary">Browse Categories</a>
+                </div>
+              </div>
+
+              <div class="hero-featured" id="hero-featured-slot"></div>
+            </div>
+          </div>
+
+          <!-- Firestore Connection Notice (hidden once connected) -->
+          <div class="setup-note" id="firebase-setup-note" hidden></div>
+
+          <!-- Categories Filter Strip -->
+          <section class="section" aria-label="Game categories">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Browse by Category</h2>
+              </div>
+              <a href="#/categories" class="section-link">All categories</a>
+            </div>
+            <div class="category-strip" id="home-category-strip"></div>
+          </section>
+
+          <!-- Dynamic Category-Filtered Collection -->
+          <section class="section" aria-label="Game collection">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title" id="home-collection-title">Game Collection</h2>
+              </div>
+              <a href="#/games" class="section-link">View All</a>
+            </div>
+            <div id="home-collection-grid"></div>
+          </section>
+
+          <!-- Recently Played (shown when history exists) -->
+          <section class="section" id="home-recent-section" hidden aria-label="Recently played games">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Recently Played</h2>
+              </div>
+              <a href="#/recent" class="section-link">View History</a>
+            </div>
+            <div id="home-recent-grid"></div>
+          </section>
+
+          <!-- Popular Games -->
+          <section class="section" aria-label="Popular games">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">Popular Games</h2>
+                <p class="section-subtitle">Sorted by play count from published games.</p>
+              </div>
+              <a href="#/popular" class="section-link">View All</a>
+            </div>
+            <div id="home-popular-grid"></div>
+          </section>
+
+          <!-- New Games -->
+          <section class="section" aria-label="New games">
+            <div class="section-header">
+              <div>
+                <h2 class="section-title">New Games</h2>
+                <p class="section-subtitle">The latest releases added to your PlayZone library.</p>
+              </div>
+              <a href="#/new" class="section-link">View All</a>
+            </div>
+            <div id="home-new-grid"></div>
+          </section>
+        </div>
+      </section>
+
+      <!-- 2. All Games View -->
+      <section class="page-view" id="view-games" data-page="games" hidden></section>
+
+      <!-- 3. Categories View -->
+      <section class="page-view" id="view-categories" data-page="categories" hidden></section>
+
+      <!-- 4. Popular Games View -->
+      <section class="page-view" id="view-popular" data-page="popular" hidden></section>
+
+      <!-- 5. New Games View -->
+      <section class="page-view" id="view-new" data-page="new" hidden></section>
+
+      <!-- 6. Game Details / Player View -->
+      <section class="page-view" id="view-game" data-page="game" hidden></section>
+
+      <!-- 7. Favorites View -->
+      <section class="page-view" id="view-favorites" data-page="favorites" hidden></section>
+
+      <!-- 8. Recently Played View -->
+      <section class="page-view" id="view-recent" data-page="recent" hidden></section>
+
+      <!-- 9. About Us & Firebase Integration Schema View -->
+      <section class="page-view" id="view-about" data-page="about" hidden>
+        <div class="container">
+          <div class="page-intro">
+            <h1 class="page-title">About PLAYZONE</h1>
+            <p class="page-description">Your World of Free Online Games — built with pure HTML5, CSS3, Vanilla JavaScript, and Cloud Firestore.</p>
+          </div>
+
+          <div class="prose-layout">
+            <div class="prose-block">
+              <h2>Platform Overview</h2>
+              <p>
+                PLAYZONE is a lightweight, responsive browser gaming portal engineered to support hundreds of HTML5 and officially embeddable games with fast load times, keyboard-accessible search, favorites, recently played history, and a focused fullscreen player.
+              </p>
+              <p>
+                No demo or placeholder games are pre-bundled. Every title displayed in the library is loaded live from the published documents inside your Cloud Firestore <code>games</code> collection.
+              </p>
+            </div>
+
+            <div class="prose-block">
+              <h2>Connected Playzone Firebase Project</h2>
+              <p>
+                This platform is connected to your existing Firebase project (<code>playzone-1e403</code>) using the Firebase Web SDK. It reads published game documents directly from the Cloud Firestore <code>games</code> collection using database ID <code>default</code> (with automatic support for Firebase's built-in <code>(default)</code> ID).
+              </p>
+            </div>
+
+            <div class="prose-block">
+              <h2>Expected Firestore "games" Document Schema</h2>
+              <p>Each document in the <code>games</code> collection with <code>published: true</code> is read automatically:</p>
+              <pre class="schema-box">{
+  "title": "Your Game Title",
+  "description": "Short summary of gameplay and controls.",
+  "category": "Racing",
+  "thumbnail": "https://example.com/your-thumbnail.jpg",
+  "gameType": "html5", // or "embed"
+  "gameUrl": "games/your-game/index.html",
+  "published": true,
+  "featured": false,
+  "popular": false,
+  "isNew": true,
+  "playCount": 0,
+  "rating": 4.5,
+  "developer": "Studio Name",
+  "controls": "Arrow keys or WASD"
+}</pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Contact Us View -->
+      <section class="page-view" id="view-contact" data-page="contact" hidden>
+        <div class="container">
+          <div class="page-intro">
+            <h1 class="page-title">Contact Us</h1>
+            <p class="page-description">Questions about game submissions, partnerships, or platform support? Reach out below.</p>
+          </div>
+
+          <div class="contact-grid">
+            <form class="form-card" id="contact-form" novalidate>
+              <div class="field-group">
+                <label class="field-label" for="contact-name">Your Name</label>
+                <input class="field-input" type="text" id="contact-name" name="name" placeholder="Enter your name" required />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="contact-email">Email Address</label>
+                <input class="field-input" type="email" id="contact-email" name="email" placeholder="you@example.com" required />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="contact-message">Message</label>
+                <textarea class="field-textarea" id="contact-message" name="message" placeholder="Tell us how we can help..." required></textarea>
+              </div>
+
+              <div class="form-feedback" id="contact-feedback" role="status" hidden></div>
+
+              <div>
+                <button type="submit" class="btn btn-primary">Send Message</button>
+              </div>
+            </form>
+
+            <div class="info-list">
+              <div class="info-item">
+                <h3>Game Submissions</h3>
+                <p>Submit only original HTML5 games or officially authorized embeddable URLs that permit iframe display.</p>
+              </div>
+              <div class="info-item">
+                <h3>Technical Support</h3>
+                <p>Include the game title, browser name, and device size if you encounter a loading or fullscreen issue.</p>
+              </div>
+              <div class="info-item">
+                <h3>Copyright &amp; Takedowns</h3>
+                <p>Send ownership details and the exact game URL for prompt review and removal of unauthorized content.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Privacy Policy View -->
+      <section class="page-view" id="view-privacy" data-page="privacy" hidden>
+        <div class="container">
+          <div class="page-intro">
+            <h1 class="page-title">Privacy Policy</h1>
+            <p class="page-description">Effective date: December 2026</p>
+          </div>
+          <div class="prose-layout">
+            <div class="prose-block">
+              <h2>Local Browser Storage</h2>
+              <p>PLAYZONE stores your Favorites list and Recently Played history directly in your browser's LocalStorage. This data remains on your device and can be cleared anytime through your browser settings or the History clear control.</p>
+            </div>
+            <div class="prose-block">
+              <h2>Game Catalog Data</h2>
+              <p>When connected to Cloud Firestore, PLAYZONE reads publicly published game catalog entries from the configured <code>games</code> collection. Third-party embeddable games operate under their own privacy policies when loaded in the game player.</p>
+            </div>
+            <div class="prose-block">
+              <h2>Contact Form</h2>
+              <p>The contact form validates entries in your browser and does not transmit personal information unless you connect it to a backend or Firestore write endpoint.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 12. Terms and Conditions View -->
+      <section class="page-view" id="view-terms" data-page="terms" hidden>
+        <div class="container">
+          <div class="page-intro">
+            <h1 class="page-title">Terms and Conditions</h1>
+            <p class="page-description">Effective date: December 2026</p>
+          </div>
+          <div class="prose-layout">
+            <div class="prose-block">
+              <h2>Use of the Platform</h2>
+              <p>PLAYZONE provides a browser interface for discovering and launching HTML5 and authorized embeddable games. Do not attempt to bypass iframe restrictions, tamper with embedded content, or publish unauthorized copyrighted assets.</p>
+            </div>
+            <div class="prose-block">
+              <h2>Third-Party Content</h2>
+              <p>Games embedded from external authorized providers remain the property of their respective creators and publishers. Availability and performance depend on the source provider.</p>
+            </div>
+            <div class="prose-block">
+              <h2>Availability</h2>
+              <p>PLAYZONE makes no guarantee that every external game URL will stay continuously online. Unavailable games are clearly indicated rather than labeled playable.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#/home" class="brand-link" aria-label="PLAYZONE Home">
+              <svg class="brand-logo" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+                <rect x="2" y="2" width="36" height="36" rx="10" fill="url(#pz-logo-grad)" />
+                <path d="M12.5 16.5H27.5C29.7 16.5 31.4 18.2 31.4 20.4C31.4 21.8 30.8 23.6 29.9 25.1C29.1 26.3 27.6 26.8 26.4 26.1L23.8 24.4C23.3 24.1 22.8 23.9 22.2 23.9H17.8C17.2 23.9 16.7 24.1 16.2 24.4L13.6 26.1C12.4 26.8 10.9 26.3 10.1 25.1C9.2 23.6 8.6 21.8 8.6 20.4C8.6 18.2 10.3 16.5 12.5 16.5Z" fill="#0C1020" fill-opacity="0.24" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M14 19.2V22.4M12.4 20.8H15.6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="24.5" cy="19.6" r="1.15" fill="#00D4FF" />
+                <circle cx="27.2" cy="21.9" r="1.15" fill="#FFFFFF" />
+              </svg>
+              <span class="brand-name">PLAYZONE</span>
+            </a>
+            <p>Your World of Free Online Games. Built for fast browser play across desktop, tablet, and mobile devices.</p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Navigation</h3>
+            <ul class="footer-links">
+              <li><a href="#/home">Home</a></li>
+              <li><a href="#/games">All Games</a></li>
+              <li><a href="#/categories">Categories</a></li>
+              <li><a href="#/favorites">Favorites</a></li>
+              <li><a href="#/recent">Recently Played</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Platform</h3>
+            <ul class="footer-links">
+              <li><a href="#/about">About</a></li>
+              <li><a href="#/contact">Contact</a></li>
+              <li><a href="#/privacy">Privacy Policy</a></li>
+              <li><a href="#/terms">Terms and Conditions</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Community</h3>
+            <div class="social-row" aria-label="Social media placeholders">
+              <span class="social-icon" title="Social channel placeholder" aria-label="Discord placeholder">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="12" rx="3"/><line x1="6" y1="12" x2="10" y2="12"/><line x1="8" y1="10" x2="8" y2="14"/><circle cx="16" cy="11" r="1"/><circle cx="18" cy="13" r="1"/></svg>
+              </span>
+              <span class="social-icon" title="Social channel placeholder" aria-label="Video channel placeholder">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+              </span>
+              <span class="social-icon" title="Social channel placeholder" aria-label="Feed placeholder">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11a9 9 0 0 1 9 9"/><path d="M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1"/></svg>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>&copy; 2026 PLAYZONE. All rights reserved.</span>
+          <span>HTML5 &middot; CSS3 &middot; Vanilla JavaScript</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Toast -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <!-- Main Module -->
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>
